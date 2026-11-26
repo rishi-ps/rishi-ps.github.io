@@ -1,147 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Website of Rishi P Sivakumar."
-    />
-    <title>Rishi P Sivakumar | Website</title>
+    <title>Rishi Sivakumar · Data Analyst</title>
+    <meta name="description" content="Rishi Sivakumar: data science master's student at the University of Maryland. Pricing, A/B testing and airline analytics projects with SQL, Python and statistics." />
+    <meta property="og:title" content="Rishi Sivakumar · Data Analyst" />
+    <meta property="og:description" content="I measure what really changed when a business moved a price, a fee or a headline." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rishi-ps.github.io/" />
+    <meta name="theme-color" content="#0b1220" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
-    <div class="page-shell" id="top">
-      <header class="site-header">
-        <div class="header-left">
-          <div class="contact-list top-icons" aria-label="Contact links">
-            <a href="https://www.linkedin.com/in/rishi-sivakumar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="mailto:rishi.sivakumar10@gmail.com" aria-label="Email">
-              <i class="fas fa-envelope"></i>
-            </a>
-            <a href="https://github.com/rishi-ps" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <i class="fab fa-github"></i>
-            </a>
-          </div>
-        </div>
-        <nav class="main-nav" aria-label="Main navigation">
-          <a href="#top">Home</a>
-          <a href="#experience">Experience</a>
-          <a href="#publications">Publications</a>
-          <a href="cv.html">CV</a>
-          <a href="contact.html">Contact</a>
-        </nav>
-      </header>
-
-      <main>
-        <section class="hero hero-no-image">
-          <div class="hero-copy">
-            <p class="kicker">Hi, I’m Rishi!</p>
-            <p class="summary">
-              I am a master’s student at the University of Maryland, studying data science with a focus on building reliable, interpretable, and impactful machine learning systems.
-            </p>
-            <div class="contact-list" aria-label="Contact links">
-              <span>Contact:</span>
-              <a href="https://www.linkedin.com/in/rishi-sivakumar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a href="mailto:rishi.sivakumar10@gmail.com" aria-label="Email">
-                <i class="fas fa-envelope"></i>
-              </a>
-              <a href="https://github.com/rishi-ps" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-          </div>
-
-          <div class="hero-skills-wrap">
-            <div class="skills-label">Domains</div>
-            <div class="hero-skills" aria-label="Skill tags">
-              <span class="skill-chip skill-1">Machine Learning</span>
-              <span class="skill-chip skill-2">Deep Learning</span>
-              <span class="skill-chip skill-3">Computer Vision</span>
-              <span class="skill-chip skill-4">Natural Language Processing</span>
-              <span class="skill-chip skill-5">Transformers</span>
-              <span class="skill-chip skill-6">PyTorch</span>
-              <span class="skill-chip skill-7">C</span>
-              <span class="skill-chip skill-8">SQL</span>
-              <span class="skill-chip skill-9">LLMs</span>
-              <span class="skill-chip skill-10">Vision-Language Models</span>
-              <span class="skill-chip skill-11">Tesseract OCR</span>
-              <span class="skill-chip skill-12">Docker</span>
-              <span class="skill-chip skill-13">Pandas</span>
-              <span class="skill-chip skill-14">NumPy</span>
-              <span class="skill-chip skill-15">Matplotlib</span>
-              <span class="skill-chip skill-16">OpenCV</span>
-              <span class="skill-chip skill-17">Scikit-Learn</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="experience-section" id="experience">
-          <div class="section-heading">
-            <span>Experience</span>
-          </div>
-
-          <div class="timeline-vertical">
-            <article class="timeline-item">
-              <div class="timeline-marker"></div>
-              <div class="timeline-body">
-                <div class="timeline-header">
-                  <h3>Bachelor’s Thesis Student</h3>
-                  <span>Jan 2026 - Apr 2026</span>
-                </div>
-                <p class="org-line"><strong>Visual Data Computing Group (VisDom)</strong> - IISER Bhopal, India - On-site</p>
-                <p class="org-line"><strong>Grade:</strong> A</p>
-                <p class="title-line"><strong>Title:</strong> Query-Aware Token Budgeting for Efficient Late-Interaction Visual Document Retrieval</p>
-                <ul>
-                  <li>Proposed a two-stage, query-aware token selection technique to address the high storage and query-time cost of late-interaction visual document retrievers.</li>
-                  <li>Demonstrated efficient late-interaction via query-specific token selection across 10 <strong>ViDoRe</strong> datasets in <strong>ColMordenVBERT</strong>; achieved <strong>98.39%</strong> PF1 recovery at a PF8-equivalent budget via greedy selection, while token top-k method established the practical latency-quality frontier.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="timeline-item">
-              <div class="timeline-marker"></div>
-              <div class="timeline-body">
-                <div class="timeline-header">
-                  <h3>Data Science Intern</h3>
-                  <span>May 2025 - Jul 2025</span>
-                </div>
-                <p class="org-line"><strong>SpectraX Management LLC</strong> - Houston, TX, United States - On-site</p>
-                <ul>
-                  <li>Built a machine learning based document classifier for bulk classification of distorted and scanned documents.</li>
-                  <li>Implemented robust <strong>preprocessing</strong> techniques, utilized <strong>Tesseract</strong> for OCR and <strong>Python</strong> libraries such as <strong>OpenCV</strong> and <strong>Scikit-Learn</strong>, and deployed the backend tool.</li>
-                  <li>Developed adaptive thresholding and deskewing heuristics to handle extreme scan distortions, elevating classification precision to <strong>0.91</strong> and accelerating bulk processing speeds by <strong>75.4%</strong>.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="publications-section" id="publications">
-          <div class="section-heading">
-            <span>Publications</span>
-          </div>
-          <div class="publication-item">
-            <p>
-              <strong>R. P. Sivakumar, R. R. Dwivedi, and V. K. Kurmi</strong>, "Query-Aware Token Budgeting for Efficient Late-Interaction Visual Document Retrieval", 2026 IEEE International Conference on Data Mining (ICDM), 2026. [Accepted]
-            </p>
-            <a href="https://arxiv.org/abs/2609.07262" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2609.07262</a>
-          </div>
-        </section>
-
-      </main>
-
-      <footer>
-        <p>© 2025 Rishi P Sivakumar</p>
-      </footer>
-    </div>
+    <div id="root"></div>
+    <noscript>This site needs JavaScript. My CV is at <a href="/Rishi_CV.pdf">/Rishi_CV.pdf</a>.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
