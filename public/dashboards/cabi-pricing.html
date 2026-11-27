@@ -3,25 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Did the 2025 bikeshare price rise pay off? | Pricing impact dashboard</title>
-<meta name="description" content="Interactive analysis of Capital Bikeshare's August 2025 price increase: 60% more ride-fee revenue with 13% fewer rides, built from 12.8 million trips.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f8a5f'/%3E%3Ccircle cx='10' cy='20' r='5' fill='none' stroke='white' stroke-width='2.4'/%3E%3Ccircle cx='22' cy='20' r='5' fill='none' stroke='white' stroke-width='2.4'/%3E%3Cpath d='M10 20l5-9h5l2 9M15 11l-1-3' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Fare Check | Did Capital Bikeshare's price rise pay off?</title>
+<meta name="description" content="Capital Bikeshare's August 2025 price rise, measured from 12.8 million trips: ride revenue up about 60% with 13% fewer rides.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1b2d'/%3E%3Ccircle cx='16' cy='16' r='8' fill='white' stroke='%2300a05a' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400..900;1,700..900&family=Overpass+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: light;
-  --page: #f3f7f4; --surface: #ffffff; --ink: #14201b; --ink-2: #56645d;
-  --hair: #e1e9e4; --hair-strong: #c9d6ce; --grid: #e7eeea; --axis: #b9c6bf; --shade: rgba(15,138,95,.07);
-  --accent: #0f8a5f; --accent-ink: #0b6e4b; --accent-wash: #e3f2ea; --on-accent: #ffffff; --link: #0b6e4b;
-  --c1: #0f8a5f; --c2: #2a6fdb; --c3: #e8702a; --ref: #8b9690; --muted-mark: #a9b4ae;
-  --tip-bg: #14201b; --tip-ink: #f3f7f4;
+  --page: #eef1f4; --surface: #ffffff; --ink: #0f1b2d; --ink-2: #4d5a6b;
+  --hair: #d8dee6; --hair-strong: #b9c3cf; --grid: #e4e9ef; --axis: #a7b1bd; --shade: rgba(0,160,90,.07);
+  --accent: #00a05a; --accent-ink: #00804a; --accent-wash: #e1f4ea; --on-accent: #ffffff; --link: #0062b8;
+  --green: #00a05a; --blue: #0072ce; --orange: #f39a00; --red: #e03c31; --gray: #7f8a97;
+  --c1: #00a05a; --c2: #0072ce; --c3: #f39a00; --ref: #a2acb8; --muted-mark: #c3cad3;
+  --up: #00a05a; --down: #e03c31;
+  --band: #0f1b2d; --band-ink: #ffffff; --band-ink-2: #a9b6c7; --band-hair: #26364d;
+  --tip-bg: #0f1b2d; --tip-ink: #ffffff;
+  --sans: "Overpass", system-ui, sans-serif; --mono: "Overpass Mono", ui-monospace, monospace; --serif: var(--sans);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0e1613; --surface: #14201b; --ink: #e8f0eb; --ink-2: #9cb0a5;
-  --hair: #22322b; --hair-strong: #30443a; --grid: #1f2e27; --axis: #3d5248; --shade: rgba(34,166,117,.10);
-  --accent: #22a675; --accent-ink: #5fd0a2; --accent-wash: #183428; --on-accent: #08130e; --link: #5fd0a2;
-  --c1: #22a675; --c2: #4d8ef0; --c3: #e8792f; --ref: #7d8c84; --muted-mark: #52635a;
-  --tip-bg: #e8f0eb; --tip-ink: #0e1613;
+  --page: #0b121c; --surface: #131d2a; --ink: #e9eef4; --ink-2: #9fadbd;
+  --hair: #223044; --hair-strong: #33445c; --grid: #1d2a3b; --axis: #3f5068; --shade: rgba(41,204,128,.09);
+  --accent: #29cc80; --accent-ink: #4fdc99; --accent-wash: #0f2e22; --on-accent: #06120c; --link: #6cb2ff;
+  --green: #29cc80; --blue: #3d9bff; --orange: #ffb22e; --red: #ff6a5c; --gray: #8795a6;
+  --c1: #29cc80; --c2: #3d9bff; --c3: #ffb22e; --ref: #6d7b8c; --muted-mark: #3c4a5c;
+  --up: #29cc80; --down: #ff6a5c;
+  --band: #060b12; --band-ink: #e9eef4; --band-ink-2: #8d9bad; --band-hair: #1b2738;
+  --tip-bg: #e9eef4; --tip-ink: #0b121c;
 }
 /* Shared dashboard styles. Each page sets its own theme variables in :root. */
 *, *::before, *::after { box-sizing: border-box; }
@@ -160,22 +170,126 @@ footer p { margin: 6px 0; }
 @media print { .topbar nav, details.tv, .controls { display: none; } main section.card { break-inside: avoid; } }
 .chart g.row text, .chart text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 
-.price-table td.num strong { font-weight: 650; }
-.sim-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0 14px; }
-.sim-out .kpi .value { font-size: 26px; }
+/* ---------- Page identity: transit wayfinding ---------- */
+body { font-family: var(--sans); }
+.wrap { max-width: 1100px; }
+h1, h2, h3 { font-family: var(--sans); }
+
+/* Sign band: top bar + hero */
+.topbar { background: var(--band); border-bottom: 1px solid var(--band-hair); }
+.brand { color: var(--band-ink); font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
+.brand-mark { width: 30px; height: 30px; border-radius: 50%; background: var(--band); border: 6px solid var(--green); box-shadow: inset 0 0 0 3px #fff; }
+.topbar .btn { background: transparent; color: var(--band-ink); border-color: var(--band-hair); border-radius: 999px; }
+.topbar .btn:hover { border-color: var(--green); }
+.hero { background: var(--band); color: var(--band-ink); padding: 52px 0 0; }
+.hero .label-row { font-family: var(--mono); font-size: 13px; color: var(--band-ink-2); margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 12px 2px; font-weight: 700; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; }
+.pill.g { background: var(--green); color: #fff; }
+.hero h1 { font-size: clamp(36px, 5.6vw, 66px); line-height: 1.04; font-weight: 900; letter-spacing: -0.025em; margin: 0 0 40px; max-width: 17ch; color: var(--band-ink); }
+.hero h1 .sign { display: inline-block; font-style: normal; border-radius: 12px; padding: .02em .22em 0; line-height: 1.05; color: #fff; }
+.hero h1 .down { background: var(--red); }
+.hero h1 .up { background: var(--green); }
+:root[data-theme="dark"] .hero h1 .sign { color: #06120c; }
+
+/* Route diagram: the four plain-English steps as stops */
+.route-steps { list-style: none; margin: 0; padding: 0 0 36px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; counter-reset: s; }
+.route-steps::before { content: ""; position: absolute; left: 12px; right: 12px; top: 11px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--green) 0 25%, var(--blue) 25% 50%, var(--orange) 50% 75%, var(--red) 75%); }
+.route-steps li { position: relative; padding-top: 42px; font-size: 16px; line-height: 1.5; color: var(--band-ink-2); counter-increment: s; }
+.route-steps li::before { content: ""; position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--band); border: 6px solid var(--c, var(--green)); box-sizing: border-box; }
+.route-steps li:nth-child(1) { --c: var(--green); } .route-steps li:nth-child(2) { --c: var(--blue); }
+.route-steps li:nth-child(3) { --c: var(--orange); } .route-steps li:nth-child(4) { --c: var(--red); }
+.route-steps b { display: block; color: var(--band-ink); font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+.route-steps .hl { color: var(--band-ink); font-weight: 700; }
+
+/* KPI tiles overlap the band like signs on a post */
+.kpi-shelf { background: linear-gradient(var(--band) 50%, var(--page) 50%); }
+.kpis { grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; margin: 0; }
+.kpi { background: var(--surface); border: 0; border-radius: 10px; border-top: 6px solid var(--k, var(--green)); padding: 18px 20px; box-shadow: 0 10px 30px rgba(15,27,45,.12); }
+.kpis .kpi:nth-child(2) { --k: var(--red); } .kpis .kpi:nth-child(3) { --k: var(--blue); }
+.kpi .label { font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.kpi .value { font-family: var(--mono); font-weight: 700; font-size: 38px; letter-spacing: -0.03em; }
+.kpi.hero-kpi { background: var(--surface); }
+.kpi.hero-kpi .label { color: var(--ink-2); font-weight: 700; }
+.kpi.hero-kpi .value { color: var(--up); font-size: clamp(46px, 5.4vw, 60px); }
+
+/* Sections as stops on a route line */
+.route { position: relative; padding: 44px 0 10px 76px; }
+main section.card { position: relative; background: transparent; border: 0; border-radius: 0; padding: 4px 0 52px; margin: 0; }
+.stop-sec::before { content: ""; position: absolute; left: -52px; top: 18px; bottom: -18px; width: 8px; background: var(--line); }
+.stop-sec:last-child::before { display: none; }
+.stop { position: absolute; left: -70px; top: -2px; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); border: 8px solid var(--line); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--ink); z-index: 1; box-sizing: border-box; }
+.line-name { display: inline-block; background: var(--line); color: #fff; border-radius: 999px; padding: 3px 12px 1px; font-size: 12.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; margin: 6px 0 12px; }
+:root[data-theme="dark"] .line-name { color: #06120c; }
+.card h2 { font-size: clamp(26px, 3.2vw, 36px); font-weight: 850; letter-spacing: -0.02em; line-height: 1.1; max-width: 26ch; margin: 0 0 10px; }
+.card .sub { font-size: 16.5px; max-width: 68ch; }
+.card .sub b { color: var(--ink); }
+.chart text { font-family: var(--mono); font-size: 11.5px; }
+.chart g.row text { font-family: var(--sans); font-size: 13.5px; }
+.legend { font-size: 14px; }
+
+/* Takeaway as a station info sign */
+.takeaway { background: var(--surface); border: 0; border-left: 0; border-radius: 10px; padding: 14px 18px 12px 52px; position: relative; box-shadow: 0 1px 0 var(--hair); max-width: 82ch; }
+.takeaway::before { content: "→"; position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--line, var(--green)); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+.takeaway strong { font-weight: 800; }
+
+/* Controls: transit-badge pills */
+.seg { border-radius: 999px; border: 1px solid var(--hair-strong); background: var(--surface); padding: 3px; }
+.seg button { border-radius: 999px; font-weight: 700; font-size: 14px; padding: 0 14px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); box-shadow: none; }
+.ctl-label { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+.btn { border-radius: 999px; font-weight: 700; }
+input[type="range"] { accent-color: var(--line, var(--green)); }
 .rate-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 6px; }
-.rate-val { font-size: 22px; font-weight: 650; min-width: 9ch; }
-@media (max-width: 600px) { .sim-out { grid-template-columns: 1fr; } }
+.rate-val { font-family: var(--mono); font-size: 22px; font-weight: 700; min-width: 9ch; }
+.calc-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 16px; }
+.calc-out .kpi { box-shadow: none; border: 1px solid var(--hair); border-top: 6px solid var(--line); }
+.calc-out .kpi .value { font-size: 30px; }
+.view-note { margin: -4px 0 10px; max-width: 72ch; }
+
+/* Technical detail */
+details.tech { margin-top: 16px; max-width: 82ch; }
+details.tech > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--hair-strong); border-radius: 999px; font-weight: 700; font-size: 14px; background: var(--surface); }
+details.tech > summary::-webkit-details-marker { display: none; }
+details.tech > summary::after { content: "+"; font-family: var(--mono); font-weight: 700; }
+details.tech[open] > summary::after { content: "−"; }
+details.tech > summary:hover { border-color: var(--line, var(--green)); }
+details.tech p { color: var(--ink-2); font-size: 15px; margin: 12px 0; }
+details.tech p b { color: var(--ink); }
+details.tech details.tv { border-top: 0; margin-top: 0; padding-top: 0; }
+details.method > summary { font-size: 16px; }
+details.method ol { color: var(--ink-2); font-size: 15px; padding-left: 20px; }
+details.method ol b { color: var(--ink); }
+.surge { margin: 8px 0 12px; }
+.surge .value { font-family: var(--mono); font-size: 32px; font-weight: 700; margin: 0; }
+.surge .note { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; }
+.terms li { background: var(--surface); border-radius: 10px; }
+footer { border-top: 1px solid var(--hair); padding-top: 18px; }
+
+@media (max-width: 860px) {
+  .route-steps { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .route-steps::before { display: none; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpis .hero-kpi { grid-column: 1 / -1; }
+  .kpi-shelf { background: linear-gradient(var(--band) 30%, var(--page) 30%); }
+}
+@media (max-width: 600px) {
+  .route-steps { grid-template-columns: 1fr; gap: 20px; padding-left: 0; }
+  .route-steps li { padding: 0 0 0 44px; }
+  .kpis, .calc-out { grid-template-columns: 1fr; }
+  .kpi-shelf { background: linear-gradient(var(--band) 14%, var(--page) 14%); }
+  .route { padding-left: 20px; }
+  .stop-sec::before { display: none; }
+  .stop { position: static; display: inline-grid; width: 36px; height: 36px; border-width: 6px; font-size: 13px; vertical-align: middle; margin-right: 8px; }
+}
+@media (max-width: 420px) { .route { padding-left: 14px; } }
+@media (max-width: 600px) { .seg { border-radius: 20px; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Bikeshare pricing study, back to top">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h4l4 7M10 9 9 6H7"/></svg></span>
-      Bikeshare pricing study
-    </a>
+    <a class="brand" href="#top" aria-label="Fare Check, back to top"><span class="brand-mark" aria-hidden="true"></span>Fare Check</a>
     <nav aria-label="Page links">
       <a class="btn" href="https://github.com/rishi-ps/cabi-pricing-analysis" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-6.9a5.4 5.4 0 0 0-1.5-3.7 5 5 0 0 0-.1-3.7s-1.2-.4-3.9 1.4a13.4 13.4 0 0 0-7 0C6.3 1.8 5.1 2.2 5.1 2.2a5 5 0 0 0-.1 3.7 5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.5 6.4 6.9a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
@@ -189,102 +303,112 @@ footer p { margin: 6px 0; }
 </header>
 
 <main id="main">
-  <div class="wrap">
-    <section class="hero" id="top" aria-labelledby="title">
-      <p class="eyebrow">Pricing analysis · Washington, DC region · August 2025</p>
-      <h1 id="title">A price rise that paid off: 60% more ride revenue, with 13% fewer rides</h1>
-      <p class="lede">On August 1, 2025, Capital Bikeshare raised its prices. A week later, a federal law-enforcement surge began in DC, which could also have kept riders away. This dashboard separates the two and shows who stopped riding, how much money the new prices made, and what different e-bike rates would earn. It is built from 12.8 million public trip records.</p>
-      <div class="kpis" id="kpis"></div>
-    </section>
+  <section class="hero" id="top" aria-labelledby="title">
+    <div class="wrap">
+      <p class="label-row"><span class="pill g">Pricing study</span>12.8M bike trips · Washington, DC region · 2025</p>
+      <h1 id="title">Capital Bikeshare raised prices. Rides fell <span class="sign down" id="h1-rides"></span> but revenue rose <span class="sign up" id="h1-rev"></span></h1>
+      <ol class="route-steps" aria-label="The project in plain English">
+        <li><b>What happened</b>On August 1, 2025, DC's bike-share system raised prices. Occasional riders paid about twice as much; members paid 50% more for e-bikes.</li>
+        <li><b>The catch</b>A week later, a federal law-enforcement surge began in DC. That could also have kept people off bikes, so a simple before-and-after would mix the two up.</li>
+        <li><b>What I did</b>Using every public trip record, I compared rides whose price rose with rides whose price didn't, and DC with the suburbs, which had the new prices but no surge.</li>
+        <li><b>What I found</b><span class="hl">Members cut back on e-bikes; occasional riders barely noticed.</span> Fewer rides overall, but much more money from each one.</li>
+      </ol>
+    </div>
+  </section>
+  <div class="kpi-shelf"><div class="wrap"><div class="kpis" id="kpis"></div></div></div>
 
-    <section class="card" aria-labelledby="h-prices">
-      <span class="step">1 · What changed</span>
-      <h2 id="h-prices">Fares for casual riders roughly doubled. Members paid 50% more for e-bikes.</h2>
-      <p class="sub">Average fee per ride for rides taken August 1–28, 2025, priced under the old and the new schedule. <b>Members</b> pay an annual fee. <b>Casual riders</b> pay per ride and are mostly visitors and occasional riders. Member classic rides stayed free for the first 45 minutes, so their price didn't change.</p>
+  <div class="wrap route">
+    <section class="card stop-sec" style="--line: var(--green)" aria-labelledby="h-prices">
+      <span class="stop" aria-hidden="true">1</span>
+      <p class="line-name">The new prices</p>
+      <h2 id="h-prices">Occasional riders' fares roughly doubled</h2>
+      <p class="sub">Average fee per ride in August 2025, priced under the old and new rules. <b>Members</b> pay a yearly fee; <b>casual riders</b> pay per ride. Members' classic bikes stayed free for 45 minutes, so that price didn't change.</p>
       <div id="prices-legend"></div>
       <div class="chart" id="prices-chart"></div>
-      <div id="prices-table"></div>
+      <details class="tech"><summary>Technical detail</summary>
+        <p>Every August 1–28, 2025 ride is priced under both fee schedules, billed per started minute, so the comparison holds the rides themselves fixed.</p>
+        <div id="prices-table"></div>
+      </details>
     </section>
 
-    <section class="card" aria-labelledby="h-effects">
-      <span class="step">2 · How riders reacted</span>
-      <h2 id="h-effects">Members cut e-bike rides sharply. Casual riders barely reacted.</h2>
-      <p class="sub">Change in rides in the two weeks after August 1, compared with <b>member classic rides</b>, whose price didn't change. Those rides share the same streets, weather and days, so they show what would have happened without the price rise. The line around each dot is the <b>95% confidence interval</b>: the range the true effect most likely falls in. Gray results are not statistically significant.</p>
-      <div class="controls" id="effects-controls"></div>
-      <div class="chart" id="effects-chart"></div>
-      <p class="takeaway" id="effects-takeaway"></p>
-      <div id="effects-table"></div>
+    <section class="card stop-sec" style="--line: var(--blue)" aria-labelledby="h-react">
+      <span class="stop" aria-hidden="true">2</span>
+      <p class="line-name">How riders reacted</p>
+      <h2 id="h-react">Members rode e-bikes less. Casual riders didn't change.</h2>
+      <p class="sub">Each group is compared with members' classic rides, whose price stayed the same: same streets, weather and days, so they show what would have happened without the price rise.</p>
+      <div class="controls" id="react-controls"></div>
+      <p class="small muted view-note" id="react-note"></p>
+      <div id="react-legend"></div>
+      <div id="react-chart"></div>
+      <p class="takeaway" id="react-takeaway"></p>
+      <details class="tech"><summary>Technical detail</summary>
+        <p>Daily ride counts are regressed on a post-price indicator interacted with ride type, with member classic as the control group and day-of-week fixed effects. Standard errors are <b>Newey-West</b> (HAC) to allow for day-to-day autocorrelation; bars are 95% confidence intervals. The main window is the first two weeks after August 1. DC is measured only through August 6, before the surge began.</p>
+        <div id="react-table"></div>
+      </details>
     </section>
 
-    <section class="card" aria-labelledby="h-daily">
-      <span class="step">3 · The day prices rose</span>
-      <h2 id="h-daily">Member e-bike rides fell on August 1, while free classic rides carried on</h2>
-      <p class="sub">Daily rides by members, July 1 – September 3, 2025. If something other than price (weather, holidays, the surge) had driven rides down, both lines would fall together. Hover or use the arrow keys to read each day.</p>
-      <div class="controls" id="daily-controls"></div>
-      <div id="daily-legend"></div>
-      <div class="chart" id="daily-chart"></div>
-      <div id="daily-table"></div>
-    </section>
-
-    <section class="card" aria-labelledby="h-revenue">
-      <span class="step">4 · Where the money came from</span>
-      <h2 id="h-revenue">Casual riders brought most of the extra revenue</h2>
-      <p class="sub">Ride-fee revenue, August 1–28, 2025: what the new prices actually earned, against what the old prices would have earned. The old-price estimate adds back the rides lost to the price rise (as measured in step 2), then prices them at the old rates.</p>
+    <section class="card stop-sec" style="--line: var(--orange)" aria-labelledby="h-revenue">
+      <span class="stop" aria-hidden="true">3</span>
+      <p class="line-name">The money</p>
+      <h2 id="h-revenue">Casual riders brought in most of the extra money</h2>
+      <p class="sub">Ride-fee revenue for August 1–28, 2025: what the new prices earned, against what the old prices would have earned.</p>
       <div class="controls" id="revenue-controls"></div>
       <div id="revenue-legend"></div>
       <div class="chart" id="revenue-chart"></div>
       <p class="takeaway" id="revenue-takeaway"></p>
-      <div id="revenue-table"></div>
+      <details class="tech"><summary>Technical detail</summary>
+        <p>The old-price estimate is a counterfactual: it adds back the rides lost to the price rise (using the effects in section 02), then prices every ride at the old rates. Membership fees, day passes and discounts aren't in the trip data, so this is ride-fee revenue only.</p>
+        <div id="revenue-table"></div>
+      </details>
     </section>
 
-    <section class="card" aria-labelledby="h-sim">
-      <span class="step">5 · Try a different price</span>
-      <h2 id="h-sim">What would a different member e-bike rate earn?</h2>
-      <p class="sub">Move the slider to set the per-minute rate members pay for e-bikes. The projection uses the <b>price elasticity</b> measured in step 2: the percent change in rides for each 1% change in price. Below 1 (ignoring the minus sign), riders barely react and higher prices bring in more money. Above 1, riders leave faster than the price rises and revenue falls.</p>
+    <section class="card stop-sec" style="--line: var(--red)" aria-labelledby="h-sim">
+      <span class="stop" aria-hidden="true">4</span>
+      <p class="line-name">Try a price</p>
+      <h2 id="h-sim">What if members paid a different e-bike rate?</h2>
+      <p class="sub">Drag the slider to set the per-minute price and see the projected rides and revenue, based on how riders actually reacted.</p>
       <div class="controls" id="sim-controls"></div>
       <div class="rate-row">
         <label class="ctl-label" for="rate">Member e-bike rate</label>
         <input type="range" id="rate" min="0.08" max="0.22" step="0.01" value="0.15">
         <output class="rate-val" id="rate-val" for="rate"></output>
       </div>
-      <div class="sim-out" id="sim-out"></div>
+      <div class="calc-out" id="sim-out"></div>
       <div id="sim-legend"></div>
       <div class="chart" id="sim-chart"></div>
       <p class="takeaway" id="sim-takeaway"></p>
-      <div id="sim-table"></div>
+      <details class="tech"><summary>Technical detail</summary>
+        <p>Projections use the <b>price elasticity</b> measured in section 02: the % change in rides per 1% change in price. With |elasticity| &lt; 1, demand is inelastic and higher prices raise revenue; above 1, they lower it. The curve assumes constant elasticity, which is less reliable far from the observed $0.10 → $0.15 change.</p>
+        <div id="sim-table"></div>
+      </details>
     </section>
 
-    <section class="card" aria-labelledby="h-method">
-      <span class="step">6 · How it was measured</span>
-      <h2 id="h-method">Separating the price rise from the DC surge</h2>
-      <div class="grid2">
-        <div>
-          <p>The price rise and the federal surge in DC hit in the same weeks, so either could explain fewer rides. In statistics this is a <b>confounder</b>: a second event mixed up with the one you want to measure. Two comparisons separate them:</p>
-          <ol>
-            <li><b>Maryland and Virginia stations</b> got the new prices but no surge, so any change there comes from prices alone.</li>
-            <li><b>Member classic rides</b> kept the same price, so they act as a comparison group for the rides whose price went up.</li>
-          </ol>
-          <p>For each day, a regression compares rides whose price rose with member classic rides, controlling for day of the week, with Newey-West standard errors (they keep the intervals honest when one day's ridership is related to the next). In DC, the window stops on August 6, before the surge began.</p>
-        </div>
-        <div>
-          <p><b>Did the surge cut DC ridership?</b> A difference-in-differences compares DC with the suburbs from August 7 to September 3, after the new prices were already in place in both. For member classic rides, the extra DC change was</p>
-          <div class="kpi" id="surge-kpi" style="margin: 6px 0 12px"></div>
-          <p class="small muted">Suburban trips that end in DC are left out, because those riders also went through the surge.</p>
-        </div>
-      </div>
-      <ul class="terms">
-        <li><b>Data</b>12,776,970 public trip records, January 2024 – December 2025; 12,502,176 after cleaning (rides of 1 minute to 24 hours, within 2 km of the network).</li>
-        <li><b>Fees</b>Every ride priced under the schedule in force when it started, billed per started minute.</li>
-        <li><b>Not included</b>Membership fees, day passes, discounted memberships and parking fees aren't in the trip data, so revenue is ride fees only and estimated.</li>
-        <li><b>E-bike supply</b>Isn't observed. If e-bikes were moved out of the suburbs at the same time, part of the suburban drop would come from fewer bikes.</li>
-      </ul>
+    <section class="card stop-sec" style="--line: var(--gray)" aria-labelledby="h-method">
+      <span class="stop" aria-hidden="true">5</span>
+      <p class="line-name">Method</p>
+      <details class="tech method"><summary>How the price rise was separated from the DC surge</summary>
+        <p>The price rise and the surge hit in the same weeks, so the surge is a <b>confounder</b>. Two comparisons separate them:</p>
+        <ol>
+          <li><b>Maryland and Virginia stations</b> got the new prices but no surge, so any change there comes from prices alone.</li>
+          <li><b>Member classic rides</b> kept the same price, so they act as the control group for rides whose price went up.</li>
+        </ol>
+        <p><b>Did the surge cut DC ridership?</b> A difference-in-differences compares DC with the suburbs from August 7 to September 3, after the new prices applied in both. For member classic rides, the extra DC change was:</p>
+        <div class="surge" id="surge-kpi"></div>
+        <ul class="terms">
+          <li><b>Data</b>12,776,970 public trip records, Jan 2024 – Dec 2025; 12,502,176 after cleaning (1 minute to 24 hours, within 2 km of the network).</li>
+          <li><b>Fees</b>Every ride priced under the schedule in force when it started, billed per started minute.</li>
+          <li><b>Not included</b>Membership fees, day passes, discounted memberships and parking fees aren't in the trip data.</li>
+          <li><b>E-bike supply</b>Not observed. If e-bikes were moved out of the suburbs at the same time, part of the suburban drop could come from fewer bikes.</li>
+          <li><b>Excluded trips</b>Suburban trips ending in DC are left out of the surge comparison, since those riders also went through the surge.</li>
+        </ul>
+      </details>
     </section>
   </div>
 </main>
 <footer>
   <div class="wrap">
-    <p>Analysis and dashboard by <a href="https://rishi-ps.github.io" target="_blank" rel="noopener">Rishi Sivakumar</a>. Built with SQL (DuckDB) and Python (statsmodels); charts are hand-built SVG. Full method, code and limitations on <a href="https://github.com/rishi-ps/cabi-pricing-analysis" target="_blank" rel="noopener">GitHub</a>.</p>
-    <p>Data: Capital Bikeshare public trip files and station feed. This is an independent analysis, not affiliated with Capital Bikeshare or Lyft.</p>
+    <p>Analysis and dashboard by <a href="https://rishi-ps.github.io" target="_blank" rel="noopener">Rishi Parth</a>. SQL (DuckDB), Python (statsmodels), hand-built SVG charts. Code on <a href="https://github.com/rishi-ps/cabi-pricing-analysis" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p>Data: Capital Bikeshare public trip files and station feed. Independent analysis, not affiliated with Capital Bikeshare or Lyft.</p>
   </div>
 </footer>
 <script>
@@ -619,16 +743,17 @@ const DATA = {"prices":[{"segment":"Casual classic","old":2.38,"new":5.13,"chang
   const eff = (area, seg) => DATA.effects.find((e) => e.area === area && e.segment === seg);
   const mdvaMember = eff("MD + VA", "Member e-bike"), mdvaCE = eff("MD + VA", "Casual e-bike"), mdvaCC = eff("MD + VA", "Casual classic");
   const kpi = (cls, label, value, note) => h("div", { class: "kpi " + cls }, h("p", { class: "label", text: label }), h("p", { class: "value", text: value }), note ? h("p", { class: "note", text: note }) : null);
+  $("h1-rides").textContent = Math.abs(Math.round(T.ride_change_pct)) + "%";
+  $("h1-rev").textContent = Math.round(T.revenue_change_pct) + "%";
   $("kpis").append(
-    kpi("hero-kpi", "More ride-fee revenue, Aug 1–28, 2025", fmt.spct(T.revenue_change_pct, 0), `${fmt.money(T.revenue)} earned, against ${fmt.money(T.cf_revenue)} at the old prices`),
-    kpi("", "Fewer rides overall", fmt.spct(T.ride_change_pct, 0), `${fmt.compact(T.trips)} rides, against an estimated ${fmt.compact(T.cf_trips)} at the old prices`),
-    kpi("", "Member e-bike rides, Maryland + Virginia", fmt.spct(mdvaMember.est, 0), `First two weeks. 95% interval ${fmt.spct(mdvaMember.lo, 0)} to ${fmt.spct(mdvaMember.hi, 0)}`),
-    kpi("", "Casual rides, though fares nearly doubled", "≈ 0%", `E-bike ${fmt.spct(mdvaCE.est, 1)}, classic ${fmt.spct(mdvaCC.est, 1)} in MD + VA; neither statistically significant`),
+    kpi("hero-kpi", "More money from ride fees", fmt.spct(T.revenue_change_pct, 0), `${fmt.money(T.revenue)} in Aug 1–28, vs ${fmt.money(T.cf_revenue)} at the old prices`),
+    kpi("", "Member e-bike rides (suburbs)", fmt.spct(mdvaMember.est, 0), "After a 50% price rise, first two weeks"),
+    kpi("", "Casual rides, despite ~2× fares", "≈ 0%", `E-bike ${fmt.spct(mdvaCE.est, 1)}, classic ${fmt.spct(mdvaCC.est, 1)}: no clear change`),
   );
 
   /* ---------- 1. Prices ---------- */
   const PR = DATA.prices.slice().sort((a, b) => b.change - a.change);
-  $("prices-legend").append(K.legend([{ name: "Old prices", color: "var(--ref)", kind: "rect" }, { name: "New prices (from Aug 1, 2025)", color: "var(--c1)", kind: "rect" }]));
+  $("prices-legend").append(K.legend([{ name: "Old prices", color: "var(--ref)", kind: "rect" }, { name: "New prices (from Aug 1)", color: "var(--c1)", kind: "rect" }]));
   K.bars($("prices-chart"), {
     ariaLabel: "Average fee per ride, old vs new prices, by rider and bike type.",
     series: [{ name: "Old prices", color: "var(--ref)" }, { name: "New prices", color: "var(--c1)" }],
@@ -640,43 +765,35 @@ const DATA = {"prices":[{"segment":"Casual classic","old":2.38,"new":5.13,"chang
     { label: "New prices", num: true, get: (p) => dollars(p.new) }, { label: "Change", num: true, get: (p) => fmt.spct(p.change, 0) },
     { label: "Average minutes", num: true, get: (p) => p.minutes.toFixed(1) }], PR));
 
-  /* ---------- 2. Effects ---------- */
+  /* ---------- 2. Rider reaction: effect sizes and daily rides, one area control ---------- */
   const priceChange = Object.fromEntries(DATA.prices.map((p) => [p.segment, p.change]));
-  let effArea = "MD + VA";
-  const effectsChart = h("div");
-  $("effects-chart").append(effectsChart);
-  function drawEffects() {
-    const list = DATA.effects.filter((e) => e.area === effArea);
-    effectsChart.replaceChildren();
-    const el = h("div", { class: "chart" }); effectsChart.append(el);
+  const dates = DATA.daily.dates.map((d) => Date.parse(d + "T00:00:00Z"));
+  const AUG1 = Date.parse("2025-08-01T00:00:00Z"), AUG7 = Date.parse("2025-08-07T00:00:00Z");
+  const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  let reactView = "effect", reactArea = "MD + VA";
+  function drawEffect(el, legend, take, table) {
+    const list = DATA.effects.filter((e) => e.area === reactArea);
+    $("react-note").textContent = "Change in rides in the two weeks after prices rose, compared with members' classic rides. The line around each dot is the likely range.";
+    legend.append(K.legend([{ name: "Fewer rides", color: "var(--down)", kind: "dot" }, { name: "More rides", color: "var(--up)", kind: "dot" }, { name: "No clear change", color: "var(--muted-mark)", kind: "dot" }]));
     K.forest(el, {
-      ariaLabel: `Change in rides after the price rise in ${AREA_NAME[effArea]}, by ride type, with 95% confidence intervals.`,
-      rows: list.map((e) => ({ label: e.segment, sub: `price +${priceChange[e.segment]}%`, est: e.est, lo: e.lo, hi: e.hi, muted: !sig(e), tip: `${e.window}. ${sig(e) ? "Statistically significant." : "Not statistically significant."}` })),
+      ariaLabel: `Change in rides after the price rise in ${AREA_NAME[reactArea]}, by ride type, with 95% confidence intervals.`,
+      rows: list.map((e) => ({ label: e.segment, sub: `price +${priceChange[e.segment]}%`, est: e.est, lo: e.lo, hi: e.hi, color: e.est < 0 ? "var(--down)" : "var(--up)", muted: !sig(e), tip: `${e.window}. ${sig(e) ? "Clear change (statistically significant)." : "No clear change (not statistically significant)."}` })),
       fmt: (x) => fmt.spct(x, 1), tickFmt: (x) => fmt.spct(x, 0), xDomain: [-70, 35],
     });
     const m = list.find((e) => e.segment === "Member e-bike");
     const casual = list.filter((e) => e.segment !== "Member e-bike");
-    const casualText = casual.every((e) => !sig(e)) ? "casual rides showed no statistically significant change" : "casual rides changed as follows: " + casual.map((e) => `${e.segment.toLowerCase()} ${fmt.spct(e.est, 0)}${sig(e) ? "" : " (not significant)"}`).join(", ");
-    const t = $("effects-takeaway"); t.replaceChildren();
-    t.append(h("strong", { text: `${AREA_NAME[effArea]}: ` }), `member e-bike rides fell ${fmt.num(Math.abs(m.est), 0)}% after a 50% price rise, while ${casualText}.` + (effArea === "DC" ? " DC is measured only through August 6, before the surge began." : ""));
-    const tb = $("effects-table"); tb.replaceChildren(K.dataTable(`Change in rides vs. member classic, ${AREA_NAME[effArea]}`, [
+    const casualText = casual.every((e) => !sig(e)) ? "casual rides showed no clear change" : "casual rides: " + casual.map((e) => `${e.segment.toLowerCase()} ${fmt.spct(e.est, 0)}${sig(e) ? "" : " (not clear)"}`).join(", ");
+    take.append(h("strong", { text: `${AREA_NAME[reactArea]}: ` }), `member e-bike rides fell ${fmt.num(Math.abs(m.est), 0)}% after a 50% price rise, while ${casualText}.` + (reactArea === "DC" ? " DC is measured only through August 6, before the surge." : ""));
+    table.append(K.dataTable(`Change in rides vs. member classic, ${AREA_NAME[reactArea]}`, [
       { label: "Ride type", get: (e) => e.segment }, { label: "Window", get: (e) => e.window }, { label: "Change", num: true, get: (e) => fmt.spct(e.est, 1) },
       { label: "95% interval", num: true, get: (e) => `${fmt.spct(e.lo, 1)} to ${fmt.spct(e.hi, 1)}` }, { label: "p-value", num: true, get: (e) => e.p < 0.001 ? "< 0.001" : e.p.toFixed(3) }], list));
   }
-  $("effects-controls").append(K.seg("Area", [["MD + VA", "Maryland + Virginia"], ["MD", "Maryland"], ["VA", "Virginia"], ["DC", "DC (Aug 1–6)"]], effArea, (v) => { effArea = v; drawEffects(); }));
-  drawEffects();
-
-  /* ---------- 3. Daily rides ---------- */
-  const dates = DATA.daily.dates.map((d) => Date.parse(d + "T00:00:00Z"));
-  const AUG1 = Date.parse("2025-08-01T00:00:00Z"), AUG7 = Date.parse("2025-08-07T00:00:00Z");
-  let dayArea = "MD + VA";
-  $("daily-legend").append(K.legend([{ name: "Member e-bike rides (price +50%)", color: "var(--c1)" }, { name: "Member classic rides (price unchanged)", color: "var(--ref)", kind: "dash" }]));
-  const dailyWrap = h("div"); $("daily-chart").append(dailyWrap);
-  function drawDaily() {
-    const eb = DATA.daily.series[`${dayArea}|Member e-bike`], cl = DATA.daily.series[`${dayArea}|Member classic`];
-    dailyWrap.replaceChildren(); const el = h("div", { class: "chart" }); dailyWrap.append(el);
+  function drawDaily(el, legend, take, table) {
+    const eb = DATA.daily.series[`${reactArea}|Member e-bike`], cl = DATA.daily.series[`${reactArea}|Member classic`];
+    $("react-note").textContent = "Members' rides per day, July 1 – September 3, 2025. If weather or the surge were the cause, both lines would fall together. Hover to read each day.";
+    legend.append(K.legend([{ name: "E-bike (price +50%)", color: "var(--c1)" }, { name: "Classic (price unchanged)", color: "var(--ref)", kind: "dash" }]));
     K.lineChart(el, {
-      ariaLabel: `Daily member rides in ${AREA_NAME[dayArea]}, July 1 to September 3, 2025, e-bike vs classic.`,
+      ariaLabel: `Daily member rides in ${AREA_NAME[reactArea]}, July 1 to September 3, 2025, e-bike vs classic.`,
       height: 320, zero: true, xType: "time",
       series: [
         { name: "Member e-bike", color: "var(--c1)", pts: dates.map((d, i) => [d, eb[i]]) },
@@ -687,20 +804,30 @@ const DATA = {"prices":[{"segment":"Casual classic","old":2.38,"new":5.13,"chang
       xTicks: (narrow) => ["2025-07-01", "2025-07-15", "2025-08-01", "2025-08-15", "2025-09-01"].filter((_, i) => !narrow || i % 2 === 0).map((d) => Date.parse(d + "T00:00:00Z")),
       tipNote: (x) => x >= AUG1 ? "New prices in effect" : "Old prices",
     });
-    const pre = (s) => s.slice(0, dates.indexOf(AUG1)), post = (s) => s.slice(dates.indexOf(AUG1), dates.indexOf(AUG1) + 14);
-    const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-    $("daily-table").replaceChildren(K.dataTable(`Average daily member rides, ${AREA_NAME[dayArea]}`, [
+    const i1 = dates.indexOf(AUG1), pre = (s) => s.slice(0, i1), post = (s) => s.slice(i1, i1 + 14);
+    const ch = (s) => (avg(post(s)) / avg(pre(s)) - 1) * 100;
+    take.append(h("strong", { text: `${AREA_NAME[reactArea]}: ` }), `from July to the first two weeks of August, member e-bike rides changed ${fmt.spct(ch(eb), 0)} while classic rides changed ${fmt.spct(ch(cl), 0)}.`);
+    table.append(K.dataTable(`Average daily member rides, ${AREA_NAME[reactArea]}`, [
       { label: "Bike", get: (r) => r.name }, { label: "July 1–31", num: true, get: (r) => fmt.num(avg(pre(r.s))) },
-      { label: "August 1–14", num: true, get: (r) => fmt.num(avg(post(r.s))) }, { label: "Change", num: true, get: (r) => fmt.spct((avg(post(r.s)) / avg(pre(r.s)) - 1) * 100, 0) }],
+      { label: "August 1–14", num: true, get: (r) => fmt.num(avg(post(r.s))) }, { label: "Change", num: true, get: (r) => fmt.spct(ch(r.s), 0) }],
       [{ name: "Member e-bike", s: eb }, { name: "Member classic", s: cl }]));
   }
-  $("daily-controls").append(K.seg("Area", [["MD + VA", "Maryland + Virginia"], ["MD", "Maryland"], ["VA", "Virginia"], ["DC", "DC"]], dayArea, (v) => { dayArea = v; drawDaily(); }));
-  drawDaily();
+  function drawReact() {
+    const legend = $("react-legend"), take = $("react-takeaway"), table = $("react-table"), wrap = $("react-chart");
+    [legend, take, table, wrap].forEach((e) => e.replaceChildren());
+    const el = h("div", { class: "chart" }); wrap.append(el);
+    (reactView === "effect" ? drawEffect : drawDaily)(el, legend, take, table);
+  }
+  $("react-controls").append(
+    K.seg("View", [["effect", "Change in rides"], ["daily", "Day by day"]], reactView, (v) => { reactView = v; drawReact(); }),
+    K.seg("Area", [["MD + VA", "Suburbs (MD + VA)"], ["MD", "Maryland"], ["VA", "Virginia"], ["DC", "DC"]], reactArea, (v) => { reactArea = v; drawReact(); }),
+  );
+  drawReact();
 
   /* ---------- 4. Revenue ---------- */
   const SEGS = ["Casual e-bike", "Casual classic", "Member e-bike", "Member classic"];
   let revArea = "All";
-  $("revenue-legend").append(K.legend([{ name: "At old prices (estimate)", color: "var(--ref)", kind: "rect" }, { name: "Actual, new prices", color: "var(--c1)", kind: "rect" }]));
+  $("revenue-legend").append(K.legend([{ name: "If prices hadn't changed (estimate)", color: "var(--ref)", kind: "rect" }, { name: "What the new prices earned", color: "var(--c1)", kind: "rect" }]));
   const revWrap = h("div"); $("revenue-chart").append(revWrap);
   function revRows(area) {
     return SEGS.map((seg) => {
@@ -722,23 +849,23 @@ const DATA = {"prices":[{"segment":"Casual classic","old":2.38,"new":5.13,"chang
     const tr = rs.reduce((a, r) => a + r.trips, 0), ctr = rs.reduce((a, r) => a + r.cf_trips, 0);
     const casual = rs.filter((r) => r.segment.startsWith("Casual")).reduce((a, r) => a + r.revenue - r.cf_revenue, 0);
     const t = $("revenue-takeaway"); t.replaceChildren(h("strong", { text: `${revArea === "All" ? "Whole region" : AREA_NAME[revArea]}: ` }),
-      `${fmt.spct((rev / cf - 1) * 100, 0)} revenue (${fmt.money(rev)} vs. ${fmt.money(cf)}) with ${fmt.spct((tr / ctr - 1) * 100, 0)} rides. Casual riders account for ${fmt.money(casual)} of the ${fmt.money(rev - cf)} difference.`);
+      `${fmt.spct((rev / cf - 1) * 100, 0)} money (${fmt.money(rev)} vs. ${fmt.money(cf)}) from ${fmt.spct((tr / ctr - 1) * 100, 0)} rides. Casual riders brought ${fmt.money(casual)} of the extra ${fmt.money(rev - cf)}.`);
     $("revenue-table").replaceChildren(K.dataTable(`Ride-fee revenue, Aug 1–28, 2025, ${AREA_NAME[revArea]}`, [
       { label: "Ride type", get: (r) => r.segment }, { label: "Actual revenue", num: true, get: (r) => "$" + fmt.num(r.revenue) },
       { label: "At old prices", num: true, get: (r) => "$" + fmt.num(r.cf_revenue) }, { label: "Revenue change", num: true, get: (r) => r.cf_revenue ? fmt.spct((r.revenue / r.cf_revenue - 1) * 100, 0) : "" },
       { label: "Rides", num: true, get: (r) => fmt.num(r.trips) }, { label: "Rides at old prices", num: true, get: (r) => fmt.num(r.cf_trips) }], rs));
   }
-  $("revenue-controls").append(K.seg("Area", [["All", "All"], ["DC", "DC"], ["MD", "Maryland"], ["VA", "Virginia"]], revArea, (v) => { revArea = v; drawRevenue(); }));
+  $("revenue-controls").append(K.seg("Area", [["All", "Whole region"], ["DC", "DC"], ["MD", "Maryland"], ["VA", "Virginia"]], revArea, (v) => { revArea = v; drawRevenue(); }));
   drawRevenue();
 
   /* ---------- 5. Simulator ---------- */
   let simArea = "MD + VA", simVer = "2-week";
   const rate = $("rate");
   $("sim-controls").append(
-    K.seg("Area", [["MD + VA", "Maryland + Virginia"], ["DC", "DC"]], simArea, (v) => { simArea = v; drawSim(); }),
-    K.seg("Rider response measured over", [["2-week", "2 weeks"], ["4-week", "4 weeks"]], simVer, (v) => { simVer = v; drawSim(); }),
+    K.seg("Area", [["MD + VA", "Suburbs (MD + VA)"], ["DC", "DC"]], simArea, (v) => { simArea = v; drawSim(); }),
+    K.seg("Based on riders' reaction over", [["2-week", "2 weeks"], ["4-week", "4 weeks"]], simVer, (v) => { simVer = v; drawSim(); }),
   );
-  $("sim-legend").append(K.legend([{ name: "Projected member e-bike revenue, Aug 1–28", color: "var(--c1)" }]));
+  $("sim-legend").append(K.legend([{ name: "Projected member e-bike revenue, 4 weeks", color: "var(--c1)" }]));
   const simWrap = h("div"); $("sim-chart").append(simWrap);
   function drawSim() {
     const key = `${simVer}|${simArea}|Member e-bike`, curve = DATA.scenarios[key], e = DATA.elasticity[key];
@@ -747,7 +874,7 @@ const DATA = {"prices":[{"segment":"Casual classic","old":2.38,"new":5.13,"chang
     const out = $("sim-out"); out.replaceChildren(
       kpi("", "Projected rides", fmt.compact(pt.trips), `${fmt.spct((pt.trips / cur.trips - 1) * 100, 0)} vs. the current $0.15 rate`),
       kpi("", "Projected revenue", fmt.money(pt.revenue), `${fmt.spct((pt.revenue / cur.revenue - 1) * 100, 0)} vs. the current $0.15 rate`),
-      kpi("", "Price elasticity used", e.toFixed(2), Math.abs(e) < 1 ? "Below 1: raising prices adds revenue" : "Above 1: raising prices loses revenue"),
+      kpi("", "Price sensitivity (elasticity)", e.toFixed(2), Math.abs(e) < 1 ? "Mild: raising the price brings in more money" : "Strong: raising the price loses money"),
     );
     simWrap.replaceChildren(); const el = h("div", { class: "chart" }); simWrap.append(el);
     K.lineChart(el, {
@@ -764,10 +891,9 @@ const DATA = {"prices":[{"segment":"Casual classic","old":2.38,"new":5.13,"chang
       tipNote: (x) => { const c = curve.find((q) => q.rate === x); return `${fmt.num(c.trips)} projected rides`; },
     });
     const rising = curve.at(-1).revenue > curve[0].revenue;
-    const t = $("sim-takeaway"); t.replaceChildren(h("strong", { text: `${AREA_NAME[simArea]}, ${simVer} response: ` }),
-      rising ? `riders react only mildly (elasticity ${e.toFixed(2)}), so revenue keeps rising with the rate, while rides keep falling.`
-        : `riders react strongly (elasticity ${e.toFixed(2)}), so every increase loses revenue. The current $0.15 rate is already past the point where raising it pays off.`);
-    t.append(" Projections assume riders react to each price change in the same proportion (constant elasticity).");
+    const t = $("sim-takeaway"); t.replaceChildren(h("strong", { text: `${AREA_NAME[simArea]}: ` }),
+      rising ? `riders react only mildly, so a higher rate keeps bringing in more money, even as rides fall.`
+        : `riders react strongly, so every increase loses money. The current $0.15 rate is already past the point where raising it pays off.`);
     $("sim-table").replaceChildren(K.dataTable(`Projected member e-bike rides and revenue by rate, ${AREA_NAME[simArea]}, ${simVer} response`, [
       { label: "Rate per minute", get: (c) => `$${c.rate.toFixed(2)}${c.label ? ` (${c.label})` : ""}` }, { label: "Projected rides", num: true, get: (c) => fmt.num(c.trips) },
       { label: "Projected revenue", num: true, get: (c) => "$" + fmt.num(c.revenue) }], curve));
@@ -778,7 +904,7 @@ const DATA = {"prices":[{"segment":"Casual classic","old":2.38,"new":5.13,"chang
   /* ---------- 6. Surge ---------- */
   const sg = DATA.surge.find((x) => x.comparison.startsWith("DC vs MD + VA") && x.segment === "Member classic");
   $("surge-kpi").append(h("p", { class: "value", text: fmt.spct(sg.est, 1) }),
-    h("p", { class: "note", text: `95% interval ${fmt.spct(sg.lo, 1)} to ${fmt.spct(sg.hi, 1)}: not statistically significant. After removing the price effect, DC tracked the suburbs through August.` }));
+    h("p", { class: "note", text: `95% interval ${fmt.spct(sg.lo, 1)} to ${fmt.spct(sg.hi, 1)}, not statistically significant: once prices are accounted for, DC tracked the suburbs through August.` }));
 })();
 
 </script>

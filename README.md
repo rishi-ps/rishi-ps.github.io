@@ -1,6 +1,6 @@
 # rishi-ps.github.io
 
-Personal website of Rishi Sivakumar, built with React and Vite and deployed to GitHub Pages.
+Personal website of Rishi Parth, built with React and Vite and deployed to GitHub Pages.
 
 ## Edit content
 

@@ -1,7 +1,7 @@
 // All site content lives here. Edit this file to update the site.
 
 export const profile = {
-  name: "Rishi Sivakumar",
+  name: "Rishi Parth",
   fullName: "Rishi Parthasarathy Sivakumar",
   email: "rishi.parth21@gmail.com",
   location: "College Park, MD",
