@@ -423,9 +423,39 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .projects { gap: 80px; }
 }
 @media (max-width: 640px) {
-  body { font-size: 18px; }
-  .hero__intro { font-size: 19px; }
-  .section { padding: 80px 20px; }
+  /* Phone type scale: 16px body, tighter leading, headings scaled to match */
+  body { font-size: 16px; line-height: 1.6; }
+  .hero__title { font-size: 40px; }
+  .hero__intro { font-size: 16.5px; margin-top: 20px; }
+  .section { padding: 64px 20px; }
+  .section-title { font-size: 26px; margin-bottom: 28px; }
+  .core__name { font-size: 21px; }
+  .core__note { font-size: 12.5px; }
+  .skill-card { padding: 18px 18px 20px; }
+  .skill-card h3 { font-size: 17px; }
+  .skill-card__head { margin-bottom: 12px; }
+  .tabs__tab { font-size: 14.5px; }
+  .tabs__panel h3 { font-size: 20px; }
+  .tabs__meta { font-size: 14.5px; margin-bottom: 14px; }
+  .arrow-list li { margin-bottom: 10px; padding-left: 22px; }
+  .projects { gap: 56px; }
+  .project { gap: 22px; }
+  .stat { margin-bottom: 18px; }
+  .stat__value { font-size: 40px; }
+  .stat__label { font-size: 15.5px; }
+  .chart__value { font-size: 15px; }
+  .chart__label { font-size: 13.5px; }
+  .project__overline { font-size: 13.5px; }
+  .project__title { font-size: 23px; }
+  .project__summary { margin-bottom: 14px; }
+  .project__points { font-size: 16px; }
+  .project__tech li { font-size: 13px; padding: 4px 10px; }
+  .pub__title { font-size: 20px; }
+  .pub__authors, .pub__label { font-size: 14.5px; }
+  .pub__num { font-size: 32px; }
+  .contact__title { font-size: 36px; }
+  .btn--big { padding: 14px 24px; font-size: 16px; }
+  .btn--small { font-size: 15px; }
   .hero { padding-left: 22px; padding-right: 22px; }
   .tabs { grid-template-columns: 1fr; gap: 20px; }
   .tabs__list { flex-direction: row; border-left: 0; border-bottom: 2px solid var(--border); overflow-x: auto; }
@@ -447,11 +477,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 400px) {
-  .hero__title { font-size: 42px; }
-  .hero__intro { font-size: 17px; margin-top: 20px; }
+  .hero__title { font-size: 36px; }
+  .hero__intro { font-size: 16px; margin-top: 18px; }
   .hero__cta { margin-top: 26px; gap: 10px; }
   .hero__cta .btn { padding: 12px 18px; }
-  .core__name { font-size: 21px; }
+  .core__name { font-size: 19px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
