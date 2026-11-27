@@ -140,11 +140,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .nav--scrolled {
   height: 64px;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.5);
+}
+/* The frosted background lives on a pseudo-element: backdrop-filter on .nav itself would
+   make it the containing block for the fixed mobile menu, squeezing the menu to 64px. */
+.nav--scrolled::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: var(--bg);
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.5);
 }
 .nav--hidden { transform: translateY(-100%); }
 .progress {
