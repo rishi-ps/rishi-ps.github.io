@@ -215,6 +215,7 @@ export const projects = [
     ],
     tech: ["Python", "DuckDB", "JavaScript", "SVG"],
     github: "https://github.com/rishi-ps/btaa_data_viz",
+    dashboard: "/dashboards/team-personality.html",
   },
 ];
 

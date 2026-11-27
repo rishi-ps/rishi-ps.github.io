@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { experience, profile, projects, publication, skills } from "../data.js";
 import { useCountUp, useInView } from "../hooks.js";
-import { External, GitHub, Mail } from "./Icons.jsx";
+import { BarChart as BarChartIcon, External, GitHub, Mail } from "./Icons.jsx";
 
 /** Fades and slides its children in when scrolled into view. */
 export function Reveal({ children, as: Tag = "div", className = "", delay = 0, ...rest }) {
@@ -245,6 +245,11 @@ function ProjectCard({ project, index }) {
           <a href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.title} on GitHub`}>
             <GitHub /> <span>Code &amp; method</span>
           </a>
+          {project.dashboard && (
+            <a href={project.dashboard} target="_blank" rel="noreferrer" aria-label={`${project.title}: interactive dashboard (opens in a new tab)`}>
+              <BarChartIcon /> <span>Dashboard</span>
+            </a>
+          )}
         </div>
       </div>
     </Reveal>

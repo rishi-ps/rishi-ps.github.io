@@ -39,6 +39,13 @@ export const External = (p) => (
   </svg>
 );
 
+export const BarChart = (p) => (
+  <svg {...base} {...p}>
+    <path d="M3 3v18h18" />
+    <path d="M8 17v-5M13 17V8M18 17v-8" />
+  </svg>
+);
+
 export const Sun = (p) => (
   <svg {...base} {...p}>
     <circle cx="12" cy="12" r="4" />

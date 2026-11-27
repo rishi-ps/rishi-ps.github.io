@@ -373,6 +373,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .project__points { font-size: 18px; }
 .project__tech { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; color: var(--muted); }
 .project__tech li { padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 14px; }
+.project__links { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .project__links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 0; font-weight: 500; color: var(--heading); }
 .project__links a:hover { color: var(--accent); }
 
