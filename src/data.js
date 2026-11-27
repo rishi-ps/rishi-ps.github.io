@@ -155,6 +155,7 @@ export const projects = [
     ],
     tech: ["SQL", "DuckDB", "Python", "statsmodels"],
     github: "https://github.com/rishi-ps/cabi-pricing-analysis",
+    dashboard: "/dashboards/cabi-pricing.html",
   },
   {
     title: "News Headline A/B Testing Analysis",
@@ -175,6 +176,7 @@ export const projects = [
     ],
     tech: ["Python", "SQL", "Bayesian statistics", "LLM APIs"],
     github: "https://github.com/rishi-ps/headline-analysis",
+    dashboard: "/dashboards/headline-testing.html",
   },
   {
     title: "Southwest Airlines Fee Change Impact",
@@ -195,6 +197,7 @@ export const projects = [
     ],
     tech: ["SQL", "dbt", "DuckDB", "Python"],
     github: "https://github.com/rishi-ps/southwest_airlines_fee_analysis",
+    dashboard: "/dashboards/southwest-fees.html",
   },
   {
     title: "NCAA Women's Basketball Team Style Map",
